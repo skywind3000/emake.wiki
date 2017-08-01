@@ -1,6 +1,6 @@
 Welcome to the emake wiki!
 
-```bash
+```config
 ; 指明目标格式：exe, lib, dll 三选一
 mode: exe
 
