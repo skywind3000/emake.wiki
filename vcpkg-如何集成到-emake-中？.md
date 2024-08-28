@@ -56,8 +56,10 @@ environ=PKG_CONFIG_PATH=d:\vcpkg\installed\x86-mingw-dynamic\lib\pkgconfig
 然后在你项目的工程文件里：
 
 ```make
-package: ogg, sqlite3
+package: ogg, sqlite3, libpng, zlib, miniz
+package: de256, x265
+package: python3
 ```
 
-就能直接导入包了。
+就能直接导入包了，不用一个包一个包的去配置各自的库文件和 include 路径，用起来比较方便。
 
