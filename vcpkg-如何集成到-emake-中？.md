@@ -47,10 +47,13 @@ link: ogg, opus
 ```ini
 [default]
 pkgconfig=d:\path\to\pkg-config.exe
-pcpath=d:\vcpkg\installed\x86-mingw-dynamic\lib\pkgconfig
+pcflag=--env-only
+environ=PKG_CONFIG_PATH=d:\vcpkg\installed\x86-mingw-dynamic\lib\pkgconfig
 ```
 
-就能用了，然后在你项目的工程文件里：
+其实就是用 `environ` 定义了环境变量 `$PKG_CONFIG_PATH` 指向 vcpkg 各个包的 `.pc` 文件目录，然后用 `pcflag` 给 `pkg-config` 加一个 `--env-only` 的参数，意思是只分析 `$PKG_CONFIG_PATH` 里指向的包。
+
+然后在你项目的工程文件里：
 
 ```make
 package: ogg, sqlite3
