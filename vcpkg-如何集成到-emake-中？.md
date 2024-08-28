@@ -37,7 +37,7 @@ lib@debug=d:\vcpkg\installed\x86-mingw-dynamic\debug\lib
 link: ogg, opus
 ```
 
-就行。
+连接这些包的 `.a` 文件就行。
 
 
 ## 方法2
