@@ -6,7 +6,7 @@
 
     D:\vcpkg\installed
 
-目录下面的，那么最简单的集成方式就是在 emake.ini 配置里写上 vcpkg 的 include/lib 目录即可：
+目录下面的，那么最简单的集成方式就是在 `emake.ini` 配置里写上 vcpkg 的 include/lib 目录即可：
 
 ```ini
 [default]
@@ -31,7 +31,30 @@ lib@release=d:\vcpkg\installed\x86-mingw-dynamic\lib
 lib@debug=d:\vcpkg\installed\x86-mingw-dynamic\debug\lib
 ```
 
-那么在不同 `profile` 下面就会用到不同的 `-L` 目录。
+那么在不同 `profile` 下面就会用到不同的 `-L` 目录，然后在你项目的工程文件里：
+
+```make
+link: ogg, opus
+```
+
+就行。
 
 
+## 方法2
+
+使用 `pkg-config` 管理 vcpkg 里的包，由于 vcpkg 的包安装都会在 `lib\pkgconfig` 里创建 `.pc` 的文件，就可以直接用 `pkg-config` 来依赖分析和包导入了，继续修改 `emake.ini`：
+
+```ini
+[default]
+pkgconfig=d:\path\to\pkg-config.exe
+pcpath=d:\vcpkg\installed\x86-mingw-dynamic\lib\pkgconfig
+```
+
+就能用了，然后在你项目的工程文件里：
+
+```make
+package: ogg, sqlite3
+```
+
+就能直接导入包了。
 
